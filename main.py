@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Render + uvicorn + FastAPI + Nitro Generator (웹훅 버전)
+# Render + uvicorn + FastAPI + Nitro Generator (최종 합체 버전)
 
 from fastapi import FastAPI
 import os
@@ -11,6 +11,7 @@ app = FastAPI(title="Discord Nitro Generator - 한국어 버전")
 
 # 웹훅 URL (Render 환경변수)
 WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "")
+
 
 class NitroGen:
     def __init__(self):
