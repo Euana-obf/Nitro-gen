@@ -11,8 +11,8 @@ Copyright (c) 2021 Drillenissen#4268
 사용은 본인 책임이며, 정책 위반 시 불이익은 본인에게 있습니다.
 """
 
-# 웹훅 URL (너가 준 거 그대로)
-WEBHOOK_URL = "https://discord.com/api/webhooks/1578499103896113152/AY_YjAbq_jJuIOnNJAiaUCzu7Dy5UgetL8aAdwYRd_rrxGqBKw6QLO4l2MH4QKGeVSfw"
+# Render 환경변수 (배포할 때 WEBHOOK_URL 넣으면 자동으로 들어옴)
+WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "https://discord.com/api/webhooks/1578499103896113152/AY_YjAbq_jJuIOnNJAiaUCzu7Dy5UgetL8aAdwYRd_rrxGqBKw6QLO4l2MH4QKGeVSfw")
 
 print(LICNECE)
 time.sleep(3)
@@ -73,9 +73,8 @@ class NitroGen:
             input("숫자가 아닙니다.\nEnter 누르기...")
             exit()
 
-        webhook = WEBHOOK_URL if WEBHOOK_URL else None
-        if webhook is not None:
-            DiscordWebhook(url=webhook, content="```시작 중... 유효한 코드가 발견되면 웹훅으로 전송됩니다```").execute()
+        if WEBHOOK_URL:
+            DiscordWebhook(url=WEBHOOK_URL, content="```시작 중... 유효한 코드가 발견되면 웹훅으로 전송됩니다```").execute()
 
         valid = []
         invalid = 0
@@ -86,7 +85,7 @@ class NitroGen:
             try:
                 code = ''.join(x for x in s)
                 url = f"https://discord.gift/{code}"
-                result = self.quickChecker(url, webhook)
+                result = self.quickChecker(url, WEBHOOK_URL)
 
                 if result:
                     valid.append(url)
