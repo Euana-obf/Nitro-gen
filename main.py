@@ -1,11 +1,8 @@
 # -*- coding: utf-8 -*-
-# Render + uvicorn + FastAPI + Nitro Generator (최종 합체 버전)
-# 웹훅 URL 환경변수로 자동 읽기
+# Render + uvicorn + FastAPI + Nitro Generator (웹훅 버전)
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 import os
-import time
-import ctypes
 import random
 import string
 import requests
@@ -15,10 +12,6 @@ app = FastAPI(title="Discord Nitro Generator - 한국어 버전")
 # 웹훅 URL (Render 환경변수)
 WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "")
 
-
-# =============================================
-# Nitro Generator 로직 (아까준 코드 그대로)
-# =============================================
 class NitroGen:
     def __init__(self):
         self.fileName = "Nitro Codes.txt"
@@ -55,9 +48,7 @@ class NitroGen:
 {', '.join(valid) if valid else '없음'}
 """
 
-    def quickChecker(
-        self, nitro: str, notify=None
-    ):
+    def quickChecker(self, nitro: str, notify=None):
         url = f"https://discordapp.com/api/v9/entitlements/gift-codes/{nitro}?with_application=false&with_subscription_plan=true"
         response = requests.get(url, timeout=5)
 
@@ -68,10 +59,7 @@ class NitroGen:
 
             if notify:
                 try:
-                    requests.post(
-                        notify,
-                        json={"content": f"✅ 유효한 Nitro 코드 발견! @everyone\n{nitro}"}
-                    )
+                    requests.post(notify, json={"content": f"✅ 유효한 Nitro 코드 발견! @everyone\n{nitro}"})
                 except:
                     pass
             return True
@@ -83,9 +71,6 @@ class NitroGen:
 gen = NitroGen()
 
 
-# =============================================
-# FastAPI 웹 UI (너가 추가한 부분)
-# =============================================
 @app.get("/", response_class="text/html")
 async def home():
     return """
@@ -104,7 +89,7 @@ async def home():
     </head>
     <body>
         <h1>🍓 Discord Nitro Generator 🍓</h1>
-        <p>한국어 버전 • Render 배도용</p>
+        <p>한국어 버전 • Render 배포용</p>
         <input id="num" type="number" placeholder="생성할 코드 개수" value="100">
         <button onclick="generate()">생성 시작</button>
         <div id="result" class="result"></div>
@@ -127,9 +112,6 @@ async def generate_api(payload: dict):
     return {"result": result}
 
 
-# =============================================
-# Run: uvicorn main:app --host 0.0.0.0 --port $PORT
-# =============================================
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8000)))
